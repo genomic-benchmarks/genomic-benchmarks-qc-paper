@@ -1,0 +1,21 @@
+# One environment for every study here. The plotting pins equal those of
+# dataset_audit/envs/audit-env.yml, the versions that drew the figures on disk:
+# the figures share audit_style and are laid out at final printed size.
+# ../../../common/bin/check_shared_pins.py fails if the two diverge.
+# genomic-benchmarks-qc is 1.0.0, the release the audit used: the size-floor study
+# imports its scorers and floor. ../bin/gbqc_compat.py absorbs renames in its
+# internal API.
+name: gb-qc-design-studies
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.7
+  - pandas=3.0.5
+  - numpy=2.5.2
+  - matplotlib=3.11.1
+  - fonttools=4.66.0
+  - pillow=12.3.0
+  - scipy=1.18.0
+  - pip
+  - pip:
+    - genomic-benchmarks-qc==1.0.0

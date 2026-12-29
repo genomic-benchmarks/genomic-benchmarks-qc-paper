@@ -1,0 +1,148 @@
+collection,dataset_name,excluded,excluded_updated
+BEACON,CRISPROffTarget,"Dataset is too small. For regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median.","Dataset is too small to be considered; for regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median."
+BEACON,CRISPROnTarget,,
+BEACON,Modification,Multi-label classification does not fit our data format.,Multi-label classification data format is not supported by our framework.
+BEACON,NoncodingRNAFamily,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+BEACON,SpliceAI,Multi-class classification (nucleotide-level) does not fit our data format.,Multi-class classification (nucleotide-level) data format is not supported by our framework.
+BEACON,Isoform,,
+BEACON,Degradation,Multi-label regression does not fit our data format.,Multi-label regression data format is not supported by our framework.
+BEACON,ProgrammableRNASwitches,Multi-label regression does not fit our data format.,Multi-label regression data format is not supported by our framework.
+BEACON,Secondary_structure_prediction_bpRNA,Does not fit our task type or data format.,Multi-class classification (nucleotide-level) data format is not supported by our framework.
+BEACON,ContactMap,Does not fit our task type or data format.,Multi-class classification (nucleotide-level) data format is not supported by our framework.
+BEACON,DistanceMap,Does not fit our task type or data format.,Multi-class classification (nucleotide-level) data format is not supported by our framework.
+BEACON,StructuralScoreImputation,Does not fit our task type or data format.,Multi-class classification (nucleotide-level) data format is not supported by our framework.
+BEACON,MeanRibosomeLoading,,
+genomic-benchmarks,human_ensembl_regulatory,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+genomic-benchmarks,human_ocr_ensembl,,
+genomic-benchmarks,drosophila_enhancers_stark,,
+genomic-benchmarks,human_enhancers_cohn,,
+genomic-benchmarks,dummy_mouse_enhancers_ensembl,"Dataset is too small. For binary classification tasks, the train set must contain at least 500 examples in both classes.","Dataset is too small to be considered; for binary classification tasks, the train set must contain at least 500 examples in both classes."
+genomic-benchmarks,human_enhancers_ensembl,,
+genomic-benchmarks,human_nontata_promoters,,
+genomic-benchmarks,demo_coding_vs_intergenomic_seqs,,
+genomic-benchmarks,demo_human_or_worm,,
+GUE_v2,epigenetic_marks_prediction_H3,,
+GUE_v2,epigenetic_marks_prediction_H3K14ac,,
+GUE_v2,epigenetic_marks_prediction_H3K36me3,,
+GUE_v2,epigenetic_marks_prediction_H3K4me1,,
+GUE_v2,epigenetic_marks_prediction_H3K4me2,,
+GUE_v2,epigenetic_marks_prediction_H3K4me3,,
+GUE_v2,epigenetic_marks_prediction_H3K79me3,,
+GUE_v2,epigenetic_marks_prediction_H3K9ac,,
+GUE_v2,epigenetic_marks_prediction_H4,,
+GUE_v2,epigenetic_marks_prediction_H4ac,,
+GUE_v2,core_promoter_detection_all,,
+GUE_v2,core_promoter_detection_notata,,
+GUE_v2,core_promoter_detection_tata,,
+GUE_v2,promoter_detection_300_all,,
+GUE_v2,promoter_detection_300_notata,,
+GUE_v2,promoter_detection_300_tata,,
+GUE_v2,transcription_factor_prediction_human_0,,
+GUE_v2,transcription_factor_prediction_human_1,,
+GUE_v2,transcription_factor_prediction_human_2,,
+GUE_v2,transcription_factor_prediction_human_3,,
+GUE_v2,transcription_factor_prediction_human_4,,
+GUE_v2,transcription_factor_prediction_mouse_0,,
+GUE_v2,transcription_factor_prediction_mouse_1,,
+GUE_v2,transcription_factor_prediction_mouse_2,,
+GUE_v2,transcription_factor_prediction_mouse_3,,
+GUE_v2,transcription_factor_prediction_mouse_4,,
+GUE_v2,enhancer_promoter_interaction_GM12878,,
+GUE_v2,enhancer_promoter_interaction_HeLa_S3,,
+GUE_v2,enhancer_promoter_interaction_HUVEC,,
+GUE_v2,enhancer_promoter_interaction_IMR90,,
+GUE_v2,enhancer_promoter_interaction_K562,,
+GUE_v2,enhancer_promoter_interaction_NHEK,,
+GUE_v2,splice_site_detection,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+GUE_v2,covid_variant_classification,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+GUE_v2,fungi_species_classification,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+GUE_v2,virus_species_classification,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+miRBench,AGO2_CLASH_Hejret2023,,
+miRBench,AGO2_eCLIP_Klimentova2022,,
+miRBench,AGO2_eCLIP_Manakov2022,,
+mRNABench,go-mf,Multi-label (20) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,go-bp,Multi-label (20) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,go-cc,Multi-label (20) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,eclip-binding-k562,Some RBPs include only one class.,"Dataset includes multiple prediction tasks, of which some contain only a single class."
+mRNABench,eclip-binding-hepg2,Some RBPs include only one class.,"Dataset includes multiple prediction tasks, of which some contain only a single class."
+mRNABench,mirna-target,Dataset license does not allow for redistribution. Processing from raw data is infeasible.,Dataset license does not allow for redistribution; processing from raw data is infeasible.
+mRNABench,rnahl-human,,
+mRNABench,rnahl-mouse,,
+mRNABench,mrl-hl-lbkwk-in_cell_half_life,"Dataset is too small. For regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median.","Dataset is too small to be considered; for regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median."
+mRNABench,rna-lifecycle-ietswaart,Multi-label (3) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,prot-loc,Multi-label (12) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,rna-loc-fazal,Multi-label (8) classification dataset cannot be split into subtasks and therefore does not fit our data format.,Multi-label classification data format is not supported by our framework.
+mRNABench,mrl-sample-egfp-m1pseudo,,
+mRNABench,mrl-sugimoto,,
+mRNABench,mrl-sample-mcherry,,
+mRNABench,mrl-sample-designed,,
+mRNABench,mrl-sample-varying,,
+mRNABench,translation-efficiency-human,,
+mRNABench,translation-efficiency-mouse,,
+mRNABench,mrl-sample-egfp-pseudo,,
+mRNABench,mrl-sample-egfp-unmod,,
+mRNABench,mrl-hl-lbkwk-ribosome_load,"Dataset is too small. For regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median.","Dataset is too small to be considered; for regression tasks, the train set must yield at least 500 examples in both groups after binarizing labels at the median."
+mRNABench,vep-traitgym-mendelian,Dataset contains important description column indicating position and type of SNP; does not fit our data format.,Data format is not supported by our framework. 
+mRNABench,vep-traitgym-complex,Dataset contains important description column indicating position and type of SNP; does not fit our data format.,Data format is not supported by our framework. 
+mRNABench,utr-variants-bohn-utr5,"Dataset is too small. For binary classification tasks, the train set must contain at least 500 examples in both classes.","Dataset is too small to be considered; for binary classification tasks, the train set must contain at least 500 examples in both classes."
+mRNABench,utr-variants-bohn-utr3,"Dataset is too small. For binary classification tasks, the train set must contain at least 500 examples in both classes.","Dataset is too small to be considered; for binary classification tasks, the train set must contain at least 500 examples in both classes."
+nucleotide_benchmarks,H3K4me3,,
+nucleotide_benchmarks,H3K4me1,,
+nucleotide_benchmarks,H3K4me2,,
+nucleotide_benchmarks,H3K9ac,,
+nucleotide_benchmarks,H3K9me3,,
+nucleotide_benchmarks,H3K27me3,,
+nucleotide_benchmarks,H3K27ac,,
+nucleotide_benchmarks,H3K36me3,,
+nucleotide_benchmarks,H4K20me1,,
+nucleotide_benchmarks,H2AFZ,,
+nucleotide_benchmarks,enhancers,,
+nucleotide_benchmarks,enhancers_types,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+nucleotide_benchmarks,promoter_all,,
+nucleotide_benchmarks,promoter_tata,,
+nucleotide_benchmarks,promoter_no_tata,,
+nucleotide_benchmarks,splice_sites_acceptors,,
+nucleotide_benchmarks,splice_sites_donors,,
+nucleotide_benchmarks,splice_sites_all,Multi-class classification tasks do not fall under our scope.,Multi-class classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_arabidopis_thaliana,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_oryza_sativa_MH63_RS2,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_setaria_italica,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_oryza_sativa_ZS97_RS2,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_brachypodium_distachyon,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_sorghum_bicolor,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,chromatin_access_zea_mays,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,region_classification_arabidopsis,Token Classification is not supported by our framework.,Token classification data format is not supported by our framework.
+OmniGenBench,region_classification_rice,Token Classification is not supported by our framework.,Token classification data format is not supported by our framework.
+OmniGenBench,pro_seq_m_esculenta,,
+OmniGenBench,promoter_strength_leaf,,
+OmniGenBench,promoter_strength_protoplast,,
+OmniGenBench,terminator_strength_leaf,,
+OmniGenBench,terminator_strength_protoplast,,
+OmniGenBench,gene_exp_glycine_max,Multi-variable Regression is not supported by our framework.,Multi-variable regression data format is not supported by our framework.
+OmniGenBench,gene_exp_oryza_sativa,Multi-variable Regression is not supported by our framework.,Multi-variable regression data format is not supported by our framework.
+OmniGenBench,gene_exp_solanum_lycopersicum,Multi-variable Regression is not supported by our framework.,Multi-variable regression data format is not supported by our framework.
+OmniGenBench,gene_exp_zea_mays,Multi-variable Regression is not supported by our framework.,Multi-variable regression data format is not supported by our framework.
+OmniGenBench,gene_exp_arabidopsis_thaliana,Multi-variable Regression is not supported by our framework.,Multi-variable regression data format is not supported by our framework.
+OmniGenBench,lncrna_m_esculenta,,
+OmniGenBench,lncrna_z_mays,,
+OmniGenBench,lncrna_g_max,,
+OmniGenBench,lncrna_s_lycopersicum,,
+OmniGenBench,lncrna_t_aestivum,,
+OmniGenBench,lncrna_s_bicolor,,
+OmniGenBench,splicing_arabidopsis_thaliana_donor,,
+OmniGenBench,splicing_arabidopsis_thaliana_acceptor,,
+OmniGenBench,poly_a_arabidopsis_thaliana,,
+OmniGenBench,poly_a_oryza_sativa_indica_group,,
+OmniGenBench,poly_a_trifolium_pratense,,
+OmniGenBench,poly_a_medicago_truncatula,,
+OmniGenBench,poly_a_chlamydomonas_reinhardtii,,
+OmniGenBench,poly_a_oryza_sativa_japonica_group,,
+OmniGenBench,mRNA,Token Regression is not supported by our framework.,Token regression data format is not supported by our framework.
+OmniGenBench,ssp_archive2,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,ssp_bprna,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,ssp_rnastralign,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,ssp_strand2,Multi-label Classification is not supported by our framework.,Multi-label classification data format is not supported by our framework.
+OmniGenBench,te_prediction_arabidopsis,,
+OmniGenBench,te_prediction_rice,,
+OmniGenBench,snmd,Token Classification is not supported by our framework.,Token classification data format is not supported by our framework.
+OmniGenBench,snmr,Token Classification is not supported by our framework.,Token classification data format is not supported by our framework.

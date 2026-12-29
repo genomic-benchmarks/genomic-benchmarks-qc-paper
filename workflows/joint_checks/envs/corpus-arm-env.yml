@@ -1,0 +1,16 @@
+# One environment for every stage here, all CPU-only. The pins are the versions
+# of the published run: `qc_features.validate_against_tool` asserts that every
+# recomputed check lands within 0.001 of the AU-ROC the QC run published, which
+# is a real check only if scikit-learn's `roc_auc_score` does not move under it.
+# No matplotlib: this pipeline draws no figure, so it is outside
+# common/bin/check_shared_pins.py.
+name: gb-qc-baseline
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.8
+  - pandas=3.0.5
+  - numpy=2.5.2
+  - scipy=1.18.0
+  - scikit-learn=1.9.0
+  - xgboost=3.4.1

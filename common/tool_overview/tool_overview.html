@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>genomic-benchmarks-qc: input, sub-commands, the ten checks and their flags</title>
+<!-- Drawn by common/bin/draw_tool_overview.py, which prints this page with headless
+     Chromium and names the output from common/bin/manuscript_items.py. Panel a is the
+     tool as it runs; panel b is each of the ten checks on a toy dataset it would flag,
+     with the boundaries genomic-benchmarks-qc 1.0.0 sets its flags at. -->
+<link rel="stylesheet" href="tool_overview.css">
+<style>
+  #fig { height: 200mm; }
+
+  .letter { position: absolute; left: 0; }
+
+  /* --- row a: dataset -> tool -> files ---------------------------------- */
+  #flow { position: absolute; left: 0; right: 0; top: 4.6mm; display: flex; align-items: center;
+          justify-content: space-between; }
+  #input { padding: 1.4mm 2mm 1.6mm; display: flex; gap: 3mm; }
+  #input .head { margin-bottom: 0.4mm; }
+  #input .split { color: var(--ink2); margin-bottom: 0.4mm; }
+  #input .row { display: flex; align-items: center; gap: 1.6mm; height: 3.8mm; }
+  #tool { display: flex; align-items: center; gap: 3mm; padding: 2mm 2.4mm;
+          border: 0.3mm solid var(--ink2); border-radius: 1.8mm; }
+  #tool img { width: 31mm; display: block; }
+  #tool .cmds { display: flex; flex-direction: column; gap: 1.6mm; }
+  #tool .cmd { position: static; padding: 0.9mm 1.6mm; border-width: 0.25mm; white-space: nowrap; }
+  #outputs { display: flex; flex-direction: column; gap: 2mm; }
+  .out { display: flex; gap: 1.8mm; align-items: center; white-space: nowrap; }
+
+  /* --- row b: the ten checks ---------------------------------------------- */
+  #checks { position: absolute; left: 0; right: 0; }
+  .fam { background: var(--band); border-radius: 1mm; padding: 1.1mm 1.8mm;
+         display: flex; align-items: center; gap: 1.6mm; flex-wrap: nowrap; }
+  .fam .what { color: var(--ink2); flex: 1; }
+  .fam .by { font-family: var(--mono); color: var(--ink2); white-space: nowrap; margin-left: 1mm; }
+  .rules { display: flex; gap: 0.8mm; }
+  .tiles { display: grid; gap: 2.2mm; margin-top: 1.6mm; }
+  /* minmax(0, 1fr), not 1fr: a 1fr column will not shrink below its content, and
+     six 25 mm drawings and their padding are wider than a sixth of the page */
+  .tiles.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tile { border: 0.25mm solid var(--edge); border-radius: 1.2mm; padding: 1.4mm 1.6mm 1.6mm;
+          display: flex; flex-direction: column; }
+  .tile svg { display: block; margin: 0 auto 1.2mm; overflow: visible; }
+  .tile .name { font-weight: bold; }
+  .tile .what { color: var(--ink2); margin-top: 0.3mm; }
+  .row2 { display: grid; grid-template-columns: 3fr 1.3fr; gap: 2.2mm; margin-top: 3.4mm; }
+  .row2 .tiles.three { grid-template-columns: repeat(3, 1fr); }
+  .rule { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 0.6mm; margin-top: auto;
+          padding-top: 1.4mm; text-align: center; }
+  .rule .chip { width: 100%; padding: 0.7mm 0; }
+  .rule .v { margin-top: 0.4mm; }
+
+  svg text { font-family: var(--mono); font-size: 2.85px; }
+  svg text.sans { font-family: var(--sans); }
+  .p-fill { fill: var(--pos); } .n-fill { fill: var(--neg); }
+  .p-ink { fill: var(--pos); } .n-ink { fill: var(--neg); }
+  .mark { fill: none; stroke: var(--ink); stroke-width: 0.3; }
+  /* What a check responds to, behind the letters: a highlighter's yellow, far
+     lighter than Warning's orange (OKLab 19) and holding ink at 15:1. */
+  .shade { fill: #f9e08b; stroke: none; }
+</style>
+</head>
+<body>
+<div class="figure" id="fig">
+
+  <div class="letter" style="top:0">a</div>
+  <div id="flow">
+    <div class="card" id="input">
+      <div>
+        <div class="head"><b>Labelled dataset</b></div>
+        <div class="split">train</div>
+        <div class="row"><span class="seq">ACGTTGCA</span><span class="tag p">1</span></div>
+        <div class="row"><span class="seq">GGCATTAC</span><span class="tag n">0</span></div>
+        <div class="row"><span class="seq">TTAGCCGT</span><span class="tag p">1</span></div>
+      </div>
+      <div>
+        <div class="head">&nbsp;</div>
+        <div class="split">held-out</div>
+        <div class="row"><span class="seq">GCATTGCA</span><span class="tag p">1</span></div>
+        <div class="row"><span class="seq">ATCCGTAG</span><span class="tag n">0</span></div>
+      </div>
+    </div>
+    <div id="tool">
+      <img src="genomic-benchmarks-qc-logo.png" alt="genomic-benchmarks-qc">
+      <div class="cmds">
+        <div class="cmd" id="cmd-classes"><span class="name">evaluate-classes</span><br><span class="dim">the classes of one split</span></div>
+        <div class="cmd" id="cmd-splits"><span class="name">evaluate-splits</span><br><span class="dim">held-out against training</span></div>
+      </div>
+    </div>
+    <div id="outputs">
+      <div class="out" id="out-csv">
+        <svg width="9mm" height="7.5mm" viewBox="0 0 120 100">
+          <rect x="2" y="2" width="116" height="96" rx="7" fill="#fff" stroke="#8a8983" stroke-width="4"/>
+          <rect x="2" y="2" width="116" height="20" rx="7" fill="#e4e3de"/>
+          <g stroke="#8a8983" stroke-width="5">
+            <line x1="12" y1="40" x2="52" y2="40"/><line x1="64" y1="40" x2="108" y2="40"/>
+            <line x1="12" y1="60" x2="52" y2="60"/><line x1="64" y1="60" x2="108" y2="60"/>
+            <line x1="12" y1="80" x2="52" y2="80"/><line x1="64" y1="80" x2="108" y2="80"/>
+          </g>
+        </svg>
+        <div><span class="mono">gb-qc-report.csv</span><br><span class="dim">for a pipeline</span></div>
+      </div>
+      <div class="out" id="out-html">
+        <svg width="9mm" height="7.5mm" viewBox="0 0 120 100">
+          <rect x="2" y="2" width="116" height="96" rx="7" fill="#fff" stroke="#8a8983" stroke-width="4"/>
+          <rect x="2" y="2" width="116" height="18" rx="7" fill="#e4e3de"/>
+          <rect x="10" y="28" width="24" height="11" fill="#7bc48d"/>
+          <rect x="10" y="45" width="24" height="11" fill="#b91c1c"/>
+          <rect x="10" y="62" width="24" height="11" fill="#fd8c35"/>
+          <rect x="10" y="79" width="24" height="11" fill="#7bc48d"/>
+          <path d="M42,88 C54,88 58,42 66,42 C74,42 78,88 90,88" fill="none" stroke="#003d99" stroke-width="4"/>
+          <path d="M60,88 C72,88 76,34 84,34 C92,34 96,88 112,88" fill="none" stroke="#66a3ff" stroke-width="4"/>
+        </svg>
+        <div><span class="mono">gb-qc-report.html</span><br><span class="dim">for a curator</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter" id="letter-b">b</div>
+  <div id="checks">
+
+    <!-- probe checks -->
+    <div class="fam" id="fam-probe">
+      <b>Probe checks</b>
+      <span class="what">each feature alone as a classifier of the label; a check reports its strongest feature&rsquo;s AUROC</span>
+      <span class="rules"><span class="chip pass">Pass &le; 0.6</span><span class="chip warn">Warning &le; 0.7</span><span class="chip fail">Fail &gt; 0.7</span></span>
+      <span class="by">evaluate-classes</span>
+    </div>
+    <div class="tiles six">
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15">
+          <rect class="p-fill" x="1" y="0.6" width="21" height="1.4" rx="0.3"/>
+          <rect class="p-fill" x="1" y="2.8" width="23" height="1.4" rx="0.3"/>
+          <rect class="p-fill" x="1" y="5.0" width="19.5" height="1.4" rx="0.3"/>
+          <rect class="n-fill" x="1" y="8.6" width="12" height="1.4" rx="0.3"/>
+          <rect class="n-fill" x="1" y="10.8" width="14" height="1.4" rx="0.3"/>
+          <rect class="n-fill" x="1" y="13.0" width="11" height="1.4" rx="0.3"/>
+        </svg>
+        <div class="name">Sequence length</div>
+        <div class="what">one feature: length</div>
+      </div>
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15">
+          <path id="gc-n" fill="#003d99" fill-opacity="0.18" stroke="#003d99" stroke-width="0.35"/>
+          <path id="gc-p" fill="#66a3ff" fill-opacity="0.18" stroke="#66a3ff" stroke-width="0.35"/>
+          <line x1="0.5" y1="14.4" x2="24.5" y2="14.4" stroke="#52514e" stroke-width="0.25"/>
+        </svg>
+        <div class="name">GC content</div>
+        <div class="what">one feature: GC fraction</div>
+      </div>
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15">
+          <g id="nuc-bars"></g>
+          <line x1="0.5" y1="11.2" x2="24.5" y2="11.2" stroke="#52514e" stroke-width="0.25"/>
+          <text x="4.0" y="14.4" text-anchor="middle">A</text><text x="10.0" y="14.4" text-anchor="middle">C</text>
+          <text x="16.0" y="14.4" text-anchor="middle">G</text><text x="22.0" y="14.4" text-anchor="middle">T</text>
+        </svg>
+        <div class="name">Nucleotide</div>
+        <div class="what">4 features: base frequencies</div>
+      </div>
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15">
+          <g id="dinuc"></g>
+        </svg>
+        <div class="name">Dinucleotide</div>
+        <div class="what">16 features: dinucleotide frequencies</div>
+      </div>
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15" id="pp5"></svg>
+        <div class="name">Per-position (5&prime;)</div>
+        <div class="what">base at each position, read from the 5&prime; end</div>
+      </div>
+      <div class="tile">
+        <svg width="25mm" height="15mm" viewBox="0 0 25 15" id="pp3"></svg>
+        <div class="name">Per-position (3&prime;)</div>
+        <div class="what">base at each position, read from the 3&prime; end</div>
+      </div>
+    </div>
+
+    <div id="unknown" style="display:flex; align-items:center; gap:1.6mm; margin-top:1.6mm">
+      <span class="chip unknown">Unknown</span>
+      <span class="dim">a probe check is not scored on fewer than 250 sequences per class</span>
+    </div>
+
+    <div class="row2">
+      <div>
+        <div class="fam" id="fam-integrity">
+          <b>Integrity checks</b><span class="what">what the classes contain</span>
+          <span class="by">evaluate-classes</span>
+        </div>
+        <div class="tiles three">
+          <div class="tile">
+            <svg width="25mm" height="11.5mm" viewBox="0 0 25 11.5" id="dupw"></svg>
+            <div class="name">Dup. within class</div>
+            <div class="what">share of sequences unique in their class</div>
+            <div class="rule"><span class="chip pass">Pass</span><span class="chip warn">Warning</span><span class="chip fail">Fail</span>
+              <span class="v">100%</span><span class="v">&ge; 98%</span><span class="v">&lt; 98%</span></div>
+          </div>
+          <div class="tile">
+            <svg width="25mm" height="11.5mm" viewBox="0 0 25 11.5" id="dupa"></svg>
+            <div class="name">Dup. across classes</div>
+            <div class="what">a sequence under both labels</div>
+            <div class="rule"><span class="chip pass">Pass</span><span class="chip warn">Warning</span><span class="chip fail">Fail</span>
+              <span class="v">none</span><span class="v">&ndash;</span><span class="v">any</span></div>
+          </div>
+          <div class="tile">
+            <svg width="25mm" height="11.5mm" viewBox="0 0 25 11.5" id="alph"></svg>
+            <div class="name">Shared alphabet</div>
+            <div class="what">a character only one class uses</div>
+            <div class="rule"><span class="chip pass">Pass</span><span class="chip warn">Warning</span><span class="chip fail">Fail</span>
+              <span class="v">none</span><span class="v">&ndash;</span><span class="v">any</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="fam" id="fam-leak">
+          <b style="white-space: nowrap; flex: 1">Leakage scan</b>
+          <span class="by">evaluate-splits</span>
+        </div>
+        <div class="tiles" style="grid-template-columns: 1fr">
+          <div class="tile">
+            <svg width="38mm" height="11.5mm" viewBox="0 0 38 11.5" id="leak"></svg>
+            <div class="name">Train-test leakage</div>
+            <div class="what">held-out sequences with a &ge; 90% similar match in training (MMseqs2)</div>
+            <div class="rule"><span class="chip pass">Pass</span><span class="chip warn">Warning</span><span class="chip fail">Fail</span>
+              <span class="v">0</span><span class="v">&gt; 0</span><span class="v">&ge; 2%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="tool_overview.js"></script>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const CH = 0.6021 * 2.85;            // DejaVu Sans Mono advance at 8 pt, in mm
+  const POS = "#66a3ff", NEG = "#003d99";   // class 1, class 0: --pos and --neg
+  const INK2 = "#52514e", SHADE = "#2a78d6"; // secondary ink; the AUROC shade, not a class
+  function el(parent, tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  const $ = id => document.getElementById(id);
+  // Drawn first in its parent, so the letters it shades print over it.
+  function under(parent, tag, attrs) {
+    const e = el(parent, tag, attrs);
+    parent.insertBefore(e, parent.firstChild);
+    return e;
+  }
+
+  // GC content: two class densities
+  function density(mu, sd, peak) {
+    let d = "M0.5,14.4";
+    for (let i = 0; i <= 60; i++) {
+      const x = 0.5 + i * 24 / 60, u = i / 60;
+      d += ` L${x.toFixed(2)},${(14.4 - peak * Math.exp(-0.5 * ((u - mu) / sd) ** 2)).toFixed(2)}`;
+    }
+    return d + " L24.5,14.4 Z";
+  }
+  $("gc-n").setAttribute("d", density(0.38, 0.12, 12.5));
+  $("gc-p").setAttribute("d", density(0.6, 0.13, 11.5));
+
+  // nucleotide: per-base frequency, class 0 then class 1
+  [[7.5, 5.2], [4.4, 6.9], [4.6, 7.1], [7.3, 5.0]].forEach(([n, p], i) => {
+    const cx = 4 + 6 * i;
+    el($("nuc-bars"), "rect", { x: cx - 2.3, y: 11.2 - n, width: 2.2, height: n, class: "n-fill" });
+    el($("nuc-bars"), "rect", { x: cx + 0.1, y: 11.2 - p, width: 2.2, height: p, class: "p-fill" });
+  });
+
+  // dinucleotide: a 4 x 4 grid shaded by each feature's AUROC, strongest outlined
+  (function () {
+    const g = $("dinuc"), B = "ACGT", cell = 3.0, x0 = 7.6, y0 = 3.0;
+    const v = [[.45, .2, .55, .85], [.3, .7, .95, .4], [.5, .9, .6, .35], [.8, .45, .3, .5]];
+    for (let r = 0; r < 4; r++) {
+      el(g, "text", { x: x0 - 1.0, y: y0 + r * cell + 2.2, "text-anchor": "end" }, B[r]);
+      el(g, "text", { x: x0 + r * cell + cell / 2, y: y0 - 0.8, "text-anchor": "middle" }, B[r]);
+      for (let c = 0; c < 4; c++) {
+        const t = v[r][c];
+        el(g, "rect", { x: x0 + c * cell, y: y0 + r * cell, width: cell - 0.25, height: cell - 0.25,
+                         fill: SHADE, "fill-opacity": (0.08 + 0.75 * t).toFixed(2) });
+      }
+    }
+    el(g, "rect", { x: x0 + 2 * cell - 0.2, y: y0 + 1 * cell - 0.2, width: cell + 0.15, height: cell + 0.15,
+                     class: "mark", "stroke-width": 0.4 });
+  })();
+
+  // per-position: sequences anchored on one end, one column picked out
+  function perPosition(svg, rows, fromEnd) {
+    const right = 24.5, left = 0.8, col = 3;
+    rows.forEach(([seq, cls], i) => {
+      const y = 4.6 + i * 3.3;
+      el(svg, "text", fromEnd ? { x: right, y, "text-anchor": "end", class: cls + "-ink" }
+                              : { x: left, y, class: cls + "-ink" }, seq);
+    });
+    const x = fromEnd ? right - (col + 1) * CH : left + col * CH;
+    under(svg, "rect", { x: x - 0.1, y: 1.9, width: CH + 0.2, height: 13.0, class: "shade", rx: 0.4 });
+  }
+  perPosition($("pp5"), [["ACGATTGCAT", "p"], ["TCGACGTA", "p"], ["GTCGCATTAG", "n"], ["CAGGTAC", "n"]], false);
+  perPosition($("pp3"), [["TACGTCATGA", "p"], ["GCTTACAC", "p"], ["CATGTGCGTC", "n"], ["ATTACGTC", "n"]], true);
+
+  // integrity: three tiny datasets, the offending entries outlined
+  function rows(svg, data, marks) {
+    data.forEach(([seq, cls], i) => {
+      const y = 2.9 + i * 3.7;
+      el(svg, "text", { x: 3.0, y }, seq);
+      el(svg, "rect", { x: 3.0 + 8 * CH + 1.6, y: y - 2.45, width: 3.4, height: 3.2, rx: 0.4,
+                        fill: cls === "1" ? POS : NEG });
+      el(svg, "text", { x: 3.0 + 8 * CH + 3.3, y: y - 0.05, "text-anchor": "middle", class: "sans",
+                        fill: cls === "1" ? "#0b0b0b" : "#fff" }, cls);
+    });
+    for (const [i, from, n] of marks) {
+      under(svg, "rect", { x: 3.0 + from * CH - 0.25, y: 2.9 + i * 3.7 - 2.45, width: n * CH + 0.5,
+                           height: 3.2, rx: 0.4, class: "shade" });
+    }
+  }
+  rows($("dupw"), [["ACGTTGCA", "1"], ["ACGTTGCA", "1"], ["GGCATTAC", "0"]], [[0, 0, 8], [1, 0, 8]]);
+  rows($("dupa"), [["TTAGCCGT", "1"], ["TTAGCCGT", "0"], ["CAGTTACG", "0"]], [[0, 0, 8], [1, 0, 8]]);
+  rows($("alph"), [["ACGNTGCA", "1"], ["GGCATNAC", "1"], ["CAGTTACG", "0"]], [[0, 3, 1], [1, 5, 1]]);
+
+  // leakage: a held-out sequence aligned to its training match, each run of
+  // paired positions shaded - 11 of 12 pair, which is what clears 90%
+  (function () {
+    const svg = $("leak"), q = "GCATTGCAATCG", t = "GCATTGCTATCG", x0 = 14.0;
+    el(svg, "text", { x: x0 - 1.4, y: 3.0, "text-anchor": "end", class: "sans", fill: INK2 }, "held-out");
+    el(svg, "text", { x: x0 - 1.4, y: 10.4, "text-anchor": "end", class: "sans", fill: INK2 }, "training");
+    el(svg, "text", { x: x0, y: 3.0 }, q);
+    el(svg, "text", { x: x0, y: 10.4 }, t);
+    let from = 0;
+    for (let k = 0; k <= q.length; k++) {
+      if (k < q.length && q[k] === t[k]) {
+        el(svg, "line", { x1: x0 + (k + 0.5) * CH, x2: x0 + (k + 0.5) * CH, y1: 4.6, y2: 7.6,
+                          stroke: INK2, "stroke-width": 0.25 });
+        continue;
+      }
+      if (k > from) {
+        under(svg, "rect", { x: x0 + from * CH - 0.15, y: 0.55, width: (k - from) * CH + 0.3, height: 10.7,
+                             rx: 0.4, class: "shade" });
+      }
+      from = k + 1;
+    }
+  })();
+
+  // layout: row b sits under row a, page fitted to content
+  const fig = $("fig"), mm = PX_PER_MM;
+  const flowBottom = box($("flow"), fig).b;
+  $("letter-b").style.top = (flowBottom + 3.0 * mm) + "px";
+  $("checks").style.top = (flowBottom + 7.6 * mm) + "px";
+  const i = box($("input"), fig), t = box($("tool"), fig), o = box($("outputs"), fig);
+  path(fig, [[i.r + 0.6 * mm, i.cy], [t.l - 0.6 * mm, i.cy]]);
+  path(fig, [[t.r + 0.6 * mm, t.cy], [o.l - 0.6 * mm, t.cy]]);
+  fitPage(fig, contentBottom(fig));
+  audit(fig);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Not in utils-env.yml: the conda directive is part of the task hash, so adding
+# zip there would re-run every PARSE/VALIDATE/COMBINE task on -resume.
+name: gb-qc-archive
+channels:
+  - conda-forge
+dependencies:
+  - zip
+  - unzip

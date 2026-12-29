@@ -1,0 +1,15 @@
+# One environment for every process here. The pins are the versions that drew the
+# submitted figures, which are laid out at final printed size (bin/audit_style.py):
+# a matplotlib that measures text differently moves every panel edge, and a newer
+# fontTools writes a different font subset into every PDF.
+name: gb-qc-audit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14.7
+  - pandas=3.0.5
+  - numpy=2.5.2
+  - matplotlib=3.11.1
+  - fonttools=4.66.0
+  - pillow=12.3.0
+  - scipy=1.18.0

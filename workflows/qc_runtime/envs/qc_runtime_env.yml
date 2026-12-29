@@ -1,0 +1,17 @@
+name: qc_runtime
+channels:
+  - conda-forge
+  - bioconda
+# The plotting pins equal the audit's; ../../../common/bin/check_shared_pins.py
+# checks them.
+dependencies:
+  - python=3.14.7
+  - pip
+  - pandas=3.0.5
+  - numpy=2.5.2
+  - matplotlib=3.11.1
+  - fonttools=4.66.0
+  - pillow=12.3.0
+  - pip:
+    # Keep equal to dataset_qc/envs/gb-qc-env.yml; bump both together.
+    - genomic-benchmarks-qc==1.0.0

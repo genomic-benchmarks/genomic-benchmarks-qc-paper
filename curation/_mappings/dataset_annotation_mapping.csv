@@ -1,0 +1,148 @@
+collection,dataset_name,task_category,molecular_level,positive_label,scoring_splits,scoring_metric
+BEACON,CRISPROffTarget,Engineering Prediction,DNA,,test,Spearman correlation
+BEACON,CRISPROnTarget,Engineering Prediction,DNA,,test,Spearman correlation
+BEACON,Modification,Variant Effect Prediction,RNA,,,
+BEACON,NoncodingRNAFamily,RNA / Transcript Classification,RNA,,test,
+BEACON,SpliceAI,RNA Processing Prediction,RNA,,,
+BEACON,Isoform,RNA Processing Prediction,RNA,,test,Spearman correlation
+BEACON,Degradation,Engineering Prediction,RNA,,,
+BEACON,ProgrammableRNASwitches,Engineering Prediction,RNA,,,
+BEACON,Secondary_structure_prediction_bpRNA,RNA Structure Prediction,RNA,,,
+BEACON,ContactMap,RNA Structure Prediction,RNA,,,
+BEACON,DistanceMap,RNA Structure Prediction,RNA,,,
+BEACON,StructuralScoreImputation,RNA Structure Prediction,RNA,,,
+BEACON,MeanRibosomeLoading,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+genomic-benchmarks,human_ensembl_regulatory,Sequence Annotation,DNA,,test,
+genomic-benchmarks,human_ocr_ensembl,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,drosophila_enhancers_stark,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,human_enhancers_cohn,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,dummy_mouse_enhancers_ensembl,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,human_enhancers_ensembl,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,human_nontata_promoters,Sequence Annotation,DNA,1,test,Average precision score
+genomic-benchmarks,demo_coding_vs_intergenomic_seqs,RNA / Transcript Classification,RNA,1,test,Average precision score
+genomic-benchmarks,demo_human_or_worm,Species Classification,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K14ac,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K36me3,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K4me1,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K4me2,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K4me3,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K79me3,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H3K9ac,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H4,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,epigenetic_marks_prediction_H4ac,Epigenomic Prediction,DNA,1,test,Average precision score
+GUE_v2,core_promoter_detection_all,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,core_promoter_detection_notata,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,core_promoter_detection_tata,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,promoter_detection_300_all,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,promoter_detection_300_notata,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,promoter_detection_300_tata,Sequence Annotation,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_human_0,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_human_1,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_human_2,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_human_3,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_human_4,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_mouse_0,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_mouse_1,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_mouse_2,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_mouse_3,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,transcription_factor_prediction_mouse_4,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_GM12878,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_HeLa_S3,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_HUVEC,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_IMR90,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_K562,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,enhancer_promoter_interaction_NHEK,Molecular Interaction Prediction,DNA,1,test,Average precision score
+GUE_v2,splice_site_detection,RNA Processing Prediction,RNA,,test,
+GUE_v2,covid_variant_classification,Species Classification,RNA,,test,
+GUE_v2,fungi_species_classification,Species Classification,DNA,,test,
+GUE_v2,virus_species_classification,Species Classification,DNA,,test,
+miRBench,AGO2_CLASH_Hejret2023,Molecular Interaction Prediction,RNA,1,test,Average precision score
+miRBench,AGO2_eCLIP_Klimentova2022,Molecular Interaction Prediction,RNA,1,test,Average precision score
+miRBench,AGO2_eCLIP_Manakov2022,Molecular Interaction Prediction,RNA,1,"test,test_leftout",Average precision score
+mRNABench,go-mf,GO Term Prediction,RNA,,,
+mRNABench,go-bp,GO Term Prediction,RNA,,,
+mRNABench,go-cc,GO Term Prediction,RNA,,,
+mRNABench,eclip-binding-k562,Molecular Interaction Prediction,RNA,,,Average precision score
+mRNABench,eclip-binding-hepg2,Molecular Interaction Prediction,RNA,,,Average precision score
+mRNABench,mirna-target,Molecular Interaction Prediction,RNA,,,Average precision score
+mRNABench,rnahl-human,RNA Stability Prediction,RNA,,test,Spearman correlation
+mRNABench,rnahl-mouse,RNA Stability Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-hl-lbkwk-in_cell_half_life,RNA Stability Prediction,RNA,,test,Spearman correlation
+mRNABench,rna-lifecycle-ietswaart,Subcellular Localization Prediction,RNA,,,
+mRNABench,prot-loc,Subcellular Localization Prediction,Protein,,,
+mRNABench,rna-loc-fazal,Subcellular Localization Prediction,RNA,,,
+mRNABench,mrl-sample-egfp-m1pseudo,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sugimoto,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sample-mcherry,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sample-designed,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sample-varying,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,translation-efficiency-human,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,translation-efficiency-mouse,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sample-egfp-pseudo,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-sample-egfp-unmod,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,mrl-hl-lbkwk-ribosome_load,Translation Efficiency Prediction,RNA,,test,Spearman correlation
+mRNABench,vep-traitgym-mendelian,Variant Effect Prediction,RNA,,,Average precision score
+mRNABench,vep-traitgym-complex,Variant Effect Prediction,RNA,,,Average precision score
+mRNABench,utr-variants-bohn-utr5,Variant Effect Prediction,RNA,,test,Average precision score
+mRNABench,utr-variants-bohn-utr3,Variant Effect Prediction,RNA,,test,Average precision score
+nucleotide_benchmarks,H3K4me3,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K4me1,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K4me2,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K9ac,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K9me3,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K27me3,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K27ac,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H3K36me3,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H4K20me1,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,H2AFZ,Epigenomic Prediction,DNA,1,test,Average precision score
+nucleotide_benchmarks,enhancers,Sequence Annotation,DNA,1,test,Average precision score
+nucleotide_benchmarks,enhancers_types,Sequence Annotation,DNA,,test,
+nucleotide_benchmarks,promoter_all,Sequence Annotation,DNA,1,test,Average precision score
+nucleotide_benchmarks,promoter_tata,Sequence Annotation,DNA,1,test,Average precision score
+nucleotide_benchmarks,promoter_no_tata,Sequence Annotation,DNA,1,test,Average precision score
+nucleotide_benchmarks,splice_sites_acceptors,RNA Processing Prediction,RNA,1,test,Average precision score
+nucleotide_benchmarks,splice_sites_donors,RNA Processing Prediction,RNA,1,test,Average precision score
+nucleotide_benchmarks,splice_sites_all,RNA Processing Prediction,RNA,,test,
+OmniGenBench,chromatin_access_arabidopis_thaliana,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_oryza_sativa_MH63_RS2,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_setaria_italica,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_oryza_sativa_ZS97_RS2,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_brachypodium_distachyon,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_sorghum_bicolor,Sequence Annotation,DNA,,,
+OmniGenBench,chromatin_access_zea_mays,Sequence Annotation,DNA,,,
+OmniGenBench,region_classification_arabidopsis,Sequence Annotation,RNA,,,
+OmniGenBench,region_classification_rice,Sequence Annotation,RNA,,,
+OmniGenBench,pro_seq_m_esculenta,Sequence Annotation,DNA,1,test,Average precision score
+OmniGenBench,promoter_strength_leaf,Sequence Annotation,DNA,,test,Spearman correlation
+OmniGenBench,promoter_strength_protoplast,Sequence Annotation,DNA,,test,Spearman correlation
+OmniGenBench,terminator_strength_leaf,Sequence Annotation,DNA,,test,Spearman correlation
+OmniGenBench,terminator_strength_protoplast,Sequence Annotation,DNA,,test,Spearman correlation
+OmniGenBench,gene_exp_glycine_max,Gene Expression Prediction,RNA,,,
+OmniGenBench,gene_exp_oryza_sativa,Gene Expression Prediction,RNA,,,
+OmniGenBench,gene_exp_solanum_lycopersicum,Gene Expression Prediction,RNA,,,
+OmniGenBench,gene_exp_zea_mays,Gene Expression Prediction,RNA,,,
+OmniGenBench,gene_exp_arabidopsis_thaliana,Gene Expression Prediction,RNA,,,
+OmniGenBench,lncrna_m_esculenta,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,lncrna_z_mays,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,lncrna_g_max,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,lncrna_s_lycopersicum,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,lncrna_t_aestivum,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,lncrna_s_bicolor,RNA / Transcript Classification,RNA,1,test,Average precision score
+OmniGenBench,splicing_arabidopsis_thaliana_donor,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,splicing_arabidopsis_thaliana_acceptor,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_arabidopsis_thaliana,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_oryza_sativa_indica_group,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_trifolium_pratense,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_medicago_truncatula,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_chlamydomonas_reinhardtii,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,poly_a_oryza_sativa_japonica_group,RNA Processing Prediction,RNA,1,test,Average precision score
+OmniGenBench,mRNA,RNA Stability Prediction,RNA,,,
+OmniGenBench,ssp_archive2,RNA Structure Prediction,RNA,,,
+OmniGenBench,ssp_bprna,RNA Structure Prediction,RNA,,,
+OmniGenBench,ssp_rnastralign,RNA Structure Prediction,RNA,,,
+OmniGenBench,ssp_strand2,RNA Structure Prediction,RNA,,,
+OmniGenBench,te_prediction_arabidopsis,Translation Efficiency Prediction,RNA,1,test,Average precision score
+OmniGenBench,te_prediction_rice,Translation Efficiency Prediction,RNA,1,test,Average precision score
+OmniGenBench,snmd,Variant Effect Prediction,RNA,,,
+OmniGenBench,snmr,Variant Effect Prediction,RNA,,,

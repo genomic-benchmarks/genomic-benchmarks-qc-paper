@@ -1,0 +1,18 @@
+criterion,indent,datasets,collections
+Target is not a single binary label or scalar,0,33,"BEACON, GUE v2, OmniGenBench, genomic-benchmarks, mRNABench, nucleotide benchmarks"
+multi-label classification,1,18,"BEACON, OmniGenBench, mRNABench"
+multi-class classification,1,8,"BEACON, GUE v2, genomic-benchmarks, nucleotide benchmarks"
+multi-variable regression,1,5,OmniGenBench
+multi-label regression,1,2,BEACON
+"Target is per nucleotide, not per sequence",0,10,"BEACON, OmniGenBench"
+nucleotide-level multi-label classification,1,2,BEACON
+nucleotide-level multi-class classification,1,1,BEACON
+nucleotide-level regression,1,2,BEACON
+token classification,1,4,OmniGenBench
+token regression,1,1,OmniGenBench
+Label is not a function of the sequence column alone,0,2,mRNABench
+Training split below 500 examples per class,0,6,"BEACON, genomic-benchmarks, mRNABench"
+Subtask represented by a single class,0,2,mRNABench
+Licence does not permit redistribution,0,1,mRNABench
+Excluded,0,54,
+Retained,0,93,all seven

@@ -1,0 +1,83 @@
+/* Style for the tool-overview figure (tool_overview.html).
+ *
+ * Sizes are printed sizes: the figure is 183 mm wide, the double-column
+ * measure audit_style.FIGURE_WIDTH holds every figure to, and every type size
+ * is in points, inside the 8-12 pt band save_figure enforces on the matplotlib
+ * figures. Colours are audit_style's: the flag palette (FLAG_COLORS) only where
+ * a flag is shown, the tool's own class pair - dark blue for class 0, light
+ * blue for class 1, as its HTML report and every class profile in the paper
+ * draw them - a highlighter's yellow under what a check responds to, and greys
+ * elsewhere.
+ * The face is Liberation Sans, the one every matplotlib figure in the paper is
+ * set in, read from common/fonts as audit_style reads it: the journal asks for
+ * Helvetica or Arial, and Liberation Sans is drawn to Arial's metrics. The
+ * sequences are DejaVu Sans Mono, read from common/fonts too. Both are
+ * TrueType, the only faces Chromium embeds as anything but Type 3.
+ */
+
+@font-face { font-family: "Liberation Sans"; font-weight: normal;
+             src: url("../fonts/LiberationSans-Regular.ttf"); }
+@font-face { font-family: "Liberation Sans"; font-weight: bold;
+             src: url("../fonts/LiberationSans-Bold.ttf"); }
+@font-face { font-family: "DejaVu Sans Mono"; font-weight: normal;
+             src: url("../fonts/DejaVuSansMono.ttf"); }
+@font-face { font-family: "DejaVu Sans Mono"; font-weight: bold;
+             src: url("../fonts/DejaVuSansMono-Bold.ttf"); }
+
+:root {
+  --pass: #7bc48d;
+  --warn: #fd8c35;
+  --fail: #b91c1c;
+  --unknown: #dbdcde;
+  --ink: #0b0b0b;
+  --ink2: #52514e;
+  --grid: #e4e3de;
+  --band: #f4f3ef;
+  --edge: #c9c8c2;
+  --pos: #66a3ff;
+  --neg: #003d99;
+  --sans: "Liberation Sans", sans-serif;
+  --mono: "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  font-size: 8pt;
+  line-height: 1.22;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.figure { width: 183mm; position: relative; overflow: hidden; }
+.mono { font-family: var(--mono); }
+.dim { color: var(--ink2); }
+.letter { font-size: 10pt; font-weight: bold; line-height: 1; }
+
+/* flag swatches always carry their own name, so colour is never the only cue */
+.chip { display: inline-flex; align-items: center; justify-content: center;
+        font-size: 8pt; line-height: 1; padding: 0.9mm 1.4mm; border-radius: 0.6mm; }
+.chip.pass { background: var(--pass); color: var(--ink); }
+.chip.warn { background: var(--warn); color: var(--ink); }
+.chip.fail { background: var(--fail); color: #fff; }
+.chip.unknown { background: var(--unknown); color: var(--ink); }
+
+.card { border: 0.25mm solid var(--edge); border-radius: 1.4mm; background: #fff; }
+
+.cmd { border: 0.3mm solid var(--ink2); border-radius: 1.4mm; background: #fff;
+       padding: 1.3mm 1.8mm; }
+.cmd .name { font-family: var(--mono); font-weight: bold; }
+
+/* class tags in the toy datasets */
+.tag { display: inline-block; width: 3.6mm; text-align: center; color: #fff;
+       border-radius: 0.5mm; line-height: 3.3mm; font-size: 8pt; }
+.tag.p { background: var(--pos); color: var(--ink); }   /* white is 2.6:1 on it */
+.tag.n { background: var(--neg); }
+
+.seq { font-family: var(--mono); letter-spacing: 0; white-space: pre; }
+
+svg.wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+#audit { display: none; }

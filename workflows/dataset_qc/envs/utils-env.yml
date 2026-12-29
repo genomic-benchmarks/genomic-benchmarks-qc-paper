@@ -1,0 +1,7 @@
+# Every plain-Python step (metadata and combining), in one environment.
+name: gb-qc-utils
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - jsonschema

@@ -1,0 +1,14 @@
+[project]
+name = "nucleotide-benchmarks"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.4"
+dependencies = [
+    "datasets>=4.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.1.0",
+]

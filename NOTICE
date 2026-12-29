@@ -1,0 +1,16 @@
+genomic-benchmarks-qc-paper
+Copyright 2026 Katarina Gresova and Stephanie Sammut
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The display items of the manuscript (manuscript/figures/) are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/.
+
+The benchmark datasets are not covered by either licence; each keeps the terms
+its collection was released under. See the Licence section of README.md.
+
+workflows/published_scores/published_scores.csv holds model scores published by
+GENEB (Ledneva et al., 2026), taken from https://github.com/darlednik/GENEB at
+commit 9642d481e40c0af23995dcd162b779613f789f97. GENEB is licensed under the
+Apache License, Version 2.0.

@@ -1,0 +1,108 @@
+raw_data/
+curation/__pycache__/
+curation/mRNABench/__pycache__/
+.venv/
+**/__pycache__/
+
+# Conda environments built by the Nextflow pipelines (see conda.cacheDir).
+.conda_cache
+
+# Caches redirected here from $HOME on purpose: the home volume is a 100 GB
+# quota on the same `fast` mount, and a conda, Hugging Face or pip cache fills
+# it. A full quota surfaces as "InvalidArchiveError ... Disk quota exceeded",
+# which reads like a corrupt package rather than a full disk.
+# common/bin/launcher_env.sh points CONDA_PKGS_DIRS, PIP_CACHE_DIR, HF_HOME and
+# HF_HUB_CACHE here for every launcher, leaving an exported value alone.
+.conda_pkgs/
+.hf_cache/
+.pip_cache/
+
+datasets/GUE_v2/*.csv.gz
+datasets/mRNABench/*.csv.gz
+datasets/OmniGenBench/*.csv.gz
+datasets/BEACON/*.csv.gz
+datasets/genomic-benchmarks/*.csv.gz
+datasets/nucleotide_benchmarks/*.csv.gz
+datasets/miRBench/*.csv.gz
+
+# workflows/mirbench_history/ curates superseded AGO2_eCLIP_Manakov2022
+# releases as their own corpus, fetched by fetch_release.py and built by
+# curate.py. Kept local to the pipeline rather than under datasets/ above -
+# see curate.py's own docstring - so a superseded release never shifts the
+# corpus-wide counts other tooling enumerates datasets/ to get. Same
+# tracked-metadata / ignored-data split as the collections above: sources.json
+# and miRBench_history_metadata.json stay tracked, the bytes they describe do
+# not.
+workflows/mirbench_history/raw/*/
+workflows/mirbench_history/datasets/miRBench_history/*.csv.gz
+
+# Pipeline run artefacts, published to runs/<pipeline>/<date>_<label>/ with a
+# `published` symlink naming the run the paper reports. Untracked: results go
+# to Zenodo, and a single dataset_qc run is ~2 GB. The only run output in git
+# is the display items, copied into manuscript/figures/ by
+# common/bin/publish_display_items.py.
+runs
+
+# What still lives beside each pipeline: the Nextflow work tree and cache, the
+# scheduler logs, and the env build logs. All run artefacts, none portable.
+workflows/*/work/
+workflows/*/work*/
+workflows/*/.nextflow.log*
+workflows/*/.nextflow/
+workflows/*/*.out
+workflows/*/*.err
+workflows/*/*.log
+
+# Every pipeline publishes under runs/, so nothing should land here at all.
+# Kept for a run handed `--results_dir results` by hand: a 2 GB tree
+# appearing in `git status` is worth one line of config to prevent.
+workflows/*/results*/
+
+# Deliberately no `workflows/*/null/` rule. All eight pipelines give
+# params.results_dir a dated default under runs/, so the trace/report/timeline
+# paths that interpolate it cannot resolve to ./null/pipeline_info/ - checked
+# with `nextflow config` on each. A regression to results_dir = null should
+# show up in `git status` and be fixed, not be hidden.
+
+# Pinned MMseqs2 release, fetched once by qc_runtime and reused across runs.
+.mmseqs_cache/
+
+# Synthetic benchmark datasets, generated once by qc_runtime and reused across runs.
+# ~28 GB, and fully determined by the seeds recorded in
+# runs/qc_runtime/*/synthetic/*/manifest.json.
+.synthetic_cache/
+
+# manuscript/: only the display items ship. They are collected into
+# manuscript/figures/ so that a clone holds them rather than pointing into the
+# run directories ignored above. Everything else here is working material.
+manuscript/*
+!manuscript/figures/
+
+# Site-specific scheduler launchers: one per pipeline, an sbatch wrapper that
+# sets this site up and execs run_pipeline.sh, which is where everything
+# portable lives. Untracked because #SBATCH lines expand no variables, so
+# --output, --error and --chdir can only be one machine's absolute paths. None
+# is load-bearing: a clone reaches SLURM through
+# `PROFILE=conda,slurm ./run_pipeline.sh`, which needs no wrapper at all.
+workflows/*/slurm_job.sh
+
+# Editor and scratch directories.
+sandbox/
+*.vscode/
+*__pycache__/
+
+Repo_plan.*
+
+slurm-*.out
+slurm-*.err
+
+work/
+.nextflow.log*
+.nextflow/
+
+# agents
+CLAUDE.md
+PLAN.md
+
+# Local secrets
+.env

@@ -1,0 +1,20 @@
+[project]
+name = "mrnabench"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10.4"
+dependencies = [
+    "genomekit>=7.2.1",
+    "mrna-bench @ git+https://github.com/morrislab/mRNABench.git@74f96b8e6ae9f41cc3cccff089d826a62d5604b8",
+    "numpy>=1.26.4",
+    "pandas>=2.2.2",
+    "requests>=2.32.5",
+    "scikit-learn>=1.7.2",
+    "tqdm>=4.67.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.30.1",
+]

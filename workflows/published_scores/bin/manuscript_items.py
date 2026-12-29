@@ -1,0 +1,1 @@
+../../../common/bin/manuscript_items.py

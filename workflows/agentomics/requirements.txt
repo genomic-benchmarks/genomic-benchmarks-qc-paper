@@ -1,0 +1,4 @@
+agentomics==1.2.0
+python-dotenv==1.2.4
+genomic-benchmarks-data4agents @ git+https://github.com/genomic-benchmarks/genomic-benchmarks-data.git@def53673f69142a81a2fd9bc3da7f62db306628e#subdirectory=genomic-benchmarks-data4agents
+genomic-benchmarks-data @ git+https://github.com/genomic-benchmarks/genomic-benchmarks-data.git@def53673f69142a81a2fd9bc3da7f62db306628e#subdirectory=genomic-benchmarks-data

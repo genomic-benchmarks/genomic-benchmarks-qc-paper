@@ -1,0 +1,13 @@
+# Run artefacts. This pipeline publishes into runs/design_studies/<date>_<label>/
+# like every other one, and the repository root .gitignore covers runs/ in full,
+# so nothing this pipeline writes is tracked. Worth knowing here in particular,
+# because its output is only a few hundred kilobytes - manuscript/figures/ holds
+# the only tracked copy of any display item.
+work/
+.nextflow/
+.nextflow.log*
+results/
+*.out
+*.err
+__pycache__/
+*.pyc

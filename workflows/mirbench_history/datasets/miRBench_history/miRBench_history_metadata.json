@@ -1,0 +1,313 @@
+{
+    "schema_version": "1.0",
+    "collection": "miRBench_history",
+    "collection_doi": "https://doi.org/10.1093/bioinformatics/btaf233",
+    "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "redistribution": "permitted",
+        "note": "Both records record cc-by-4.0, as the record the audited corpus was built from does. Attribution is required; the dataset DOI carries it."
+    },
+    "datasets": [
+        {
+            "dataset_name": "AGO2_eCLIP_Manakov2022_zenodo13909173",
+            "major_version": "v1",
+            "task_description": "Prediction of miRNA binding site. AGO2 eCLIP, Manakov et al. 2022, as miRBench released it in Zenodo record 13909173 - a version whose own record description states that it carries the miRNA frequency class bias later corrected in the releases that followed. The 1:1 negative-sampling ratio, matching the audited release's own class balance.",
+            "dataset_doi": "https://doi.org/10.5281/zenodo.13909173",
+            "licence": {
+                "name": "CC BY 4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+                "redistribution": "permitted",
+                "note": "Both records record cc-by-4.0, as the record the audited corpus was built from does. Attribution is required; the dataset DOI carries it."
+            },
+            "species": "Homo sapiens",
+            "task_type": "Binary classification",
+            "seq_col": [
+                "gene",
+                "noncodingRNA"
+            ],
+            "label_col": "label",
+            "label_categories": {
+                "0": "negative",
+                "1": "positive"
+            },
+            "splits": [
+                "train",
+                "test"
+            ],
+            "excluded": null,
+            "split_metadata": {
+                "train": {
+                    "seq_length": {
+                        "gene": {
+                            "min": 50,
+                            "max": 50,
+                            "median": 50
+                        },
+                        "noncodingRNA": {
+                            "min": 16,
+                            "max": 28,
+                            "median": 22
+                        }
+                    },
+                    "seq_alphabet": {
+                        "gene": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ],
+                        "noncodingRNA": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ]
+                    },
+                    "labels": [
+                        0,
+                        1
+                    ],
+                    "dataset_size": 2524246,
+                    "class_ratio": {
+                        "0": 0.5,
+                        "1": 0.5
+                    },
+                    "all_columns": [
+                        "id",
+                        "row_index",
+                        "gene",
+                        "noncodingRNA",
+                        "label"
+                    ],
+                    "dataset_path": "./miRBench_history/AGO2_eCLIP_Manakov2022_zenodo13909173_train.csv.gz",
+                    "dataset_url": "https://zenodo.org/records/13909173/files/AGO2_eCLIP_Manakov2022_1_train_dataset.tsv?download=1",
+                    "sha256": "e63c34e68239575a0eba067594bd7125e3b65fdac9567a5ee5dde40b9ddf353e"
+                },
+                "test": {
+                    "seq_length": {
+                        "gene": {
+                            "min": 50,
+                            "max": 50,
+                            "median": 50
+                        },
+                        "noncodingRNA": {
+                            "min": 16,
+                            "max": 28,
+                            "median": 22
+                        }
+                    },
+                    "seq_alphabet": {
+                        "gene": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ],
+                        "noncodingRNA": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ]
+                    },
+                    "labels": [
+                        0,
+                        1
+                    ],
+                    "dataset_size": 339066,
+                    "class_ratio": {
+                        "0": 0.5,
+                        "1": 0.5
+                    },
+                    "all_columns": [
+                        "id",
+                        "row_index",
+                        "gene",
+                        "noncodingRNA",
+                        "label"
+                    ],
+                    "dataset_path": "./miRBench_history/AGO2_eCLIP_Manakov2022_zenodo13909173_test.csv.gz",
+                    "dataset_url": "https://zenodo.org/records/13909173/files/AGO2_eCLIP_Manakov2022_1_test_dataset.tsv?download=1",
+                    "sha256": "26779c4f834b326e25eac48385917dea8fa8a17deddeebc44d6f0ca90fad393b"
+                }
+            },
+            "task_category": "Molecular Interaction Prediction",
+            "molecular_level": "RNA"
+        },
+        {
+            "dataset_name": "AGO2_eCLIP_Manakov2022_miRBench_1.0.1",
+            "major_version": "v1",
+            "task_description": "Prediction of miRNA binding site. AGO2 eCLIP, Manakov et al. 2022, as the miRBench collection released it in Zenodo record 14501607 - the release the record's own description says was recreated to eliminate the class bias. Superseded at 1.0.3 by record 20540907, which is the release the audited corpus holds.",
+            "dataset_doi": "https://doi.org/10.5281/zenodo.14501607",
+            "licence": {
+                "name": "CC BY 4.0",
+                "url": "https://creativecommons.org/licenses/by/4.0/",
+                "redistribution": "permitted",
+                "note": "Both records record cc-by-4.0, as the record the audited corpus was built from does. Attribution is required; the dataset DOI carries it."
+            },
+            "species": "Homo sapiens",
+            "task_type": "Binary classification",
+            "seq_col": [
+                "gene",
+                "noncodingRNA"
+            ],
+            "label_col": "label",
+            "label_categories": {
+                "0": "negative",
+                "1": "positive"
+            },
+            "splits": [
+                "train",
+                "test",
+                "test_leftout"
+            ],
+            "excluded": null,
+            "split_metadata": {
+                "train": {
+                    "seq_length": {
+                        "gene": {
+                            "min": 50,
+                            "max": 50,
+                            "median": 50
+                        },
+                        "noncodingRNA": {
+                            "min": 16,
+                            "max": 28,
+                            "median": 22
+                        }
+                    },
+                    "seq_alphabet": {
+                        "gene": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ],
+                        "noncodingRNA": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ]
+                    },
+                    "labels": [
+                        0,
+                        1
+                    ],
+                    "dataset_size": 2516195,
+                    "class_ratio": {
+                        "0": 0.5,
+                        "1": 0.5
+                    },
+                    "all_columns": [
+                        "id",
+                        "row_index",
+                        "gene",
+                        "noncodingRNA",
+                        "label"
+                    ],
+                    "dataset_path": "./miRBench_history/AGO2_eCLIP_Manakov2022_miRBench_1.0.1_train.csv.gz",
+                    "dataset_url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_train.tsv.gz?download=1",
+                    "sha256": "048ea281760808380e8c727ad1cccc6c85f5f10fd0f0ed1b0aa5aa67d5c1ff3b"
+                },
+                "test": {
+                    "seq_length": {
+                        "gene": {
+                            "min": 50,
+                            "max": 50,
+                            "median": 50
+                        },
+                        "noncodingRNA": {
+                            "min": 16,
+                            "max": 28,
+                            "median": 22
+                        }
+                    },
+                    "seq_alphabet": {
+                        "gene": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ],
+                        "noncodingRNA": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ]
+                    },
+                    "labels": [
+                        0,
+                        1
+                    ],
+                    "dataset_size": 327129,
+                    "class_ratio": {
+                        "0": 0.49,
+                        "1": 0.51
+                    },
+                    "all_columns": [
+                        "id",
+                        "row_index",
+                        "gene",
+                        "noncodingRNA",
+                        "label"
+                    ],
+                    "dataset_path": "./miRBench_history/AGO2_eCLIP_Manakov2022_miRBench_1.0.1_test.csv.gz",
+                    "dataset_url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_test.tsv.gz?download=1",
+                    "sha256": "1c6d898d7c3682841ab302956e3e8076513bf191b4b21881b1f051519af1c107"
+                },
+                "test_leftout": {
+                    "seq_length": {
+                        "gene": {
+                            "min": 50,
+                            "max": 50,
+                            "median": 50
+                        },
+                        "noncodingRNA": {
+                            "min": 17,
+                            "max": 27,
+                            "median": 22
+                        }
+                    },
+                    "seq_alphabet": {
+                        "gene": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ],
+                        "noncodingRNA": [
+                            "A",
+                            "C",
+                            "G",
+                            "T"
+                        ]
+                    },
+                    "labels": [
+                        0,
+                        1
+                    ],
+                    "dataset_size": 20054,
+                    "class_ratio": {
+                        "0": 0.5,
+                        "1": 0.5
+                    },
+                    "all_columns": [
+                        "id",
+                        "row_index",
+                        "gene",
+                        "noncodingRNA",
+                        "label"
+                    ],
+                    "dataset_path": "./miRBench_history/AGO2_eCLIP_Manakov2022_miRBench_1.0.1_test_leftout.csv.gz",
+                    "dataset_url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_leftout.tsv.gz?download=1",
+                    "sha256": "b6d9d1275a24b35f68249bfedfc281bd0926b30061af36c9ffa5032f5e26daa6"
+                }
+            },
+            "task_category": "Molecular Interaction Prediction",
+            "molecular_level": "RNA"
+        }
+    ]
+}

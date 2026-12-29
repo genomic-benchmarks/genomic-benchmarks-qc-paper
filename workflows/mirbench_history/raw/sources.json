@@ -1,0 +1,55 @@
+{
+  "releases": {
+    "manakov2022_biased": {
+      "label": "AGO2_eCLIP_Manakov2022, Zenodo 13909173",
+      "kind": "zenodo",
+      "record": "13909173",
+      "doi": "10.5281/zenodo.13909173",
+      "files": {
+        "train": {
+          "name": "AGO2_eCLIP_Manakov2022_1_train_dataset.tsv",
+          "path": "manakov2022_biased/AGO2_eCLIP_Manakov2022_1_train_dataset.tsv",
+          "url": "https://zenodo.org/records/13909173/files/AGO2_eCLIP_Manakov2022_1_train_dataset.tsv?download=1",
+          "bytes": 303171985,
+          "sha256": "e63c34e68239575a0eba067594bd7125e3b65fdac9567a5ee5dde40b9ddf353e"
+        },
+        "test": {
+          "name": "AGO2_eCLIP_Manakov2022_1_test_dataset.tsv",
+          "path": "manakov2022_biased/AGO2_eCLIP_Manakov2022_1_test_dataset.tsv",
+          "url": "https://zenodo.org/records/13909173/files/AGO2_eCLIP_Manakov2022_1_test_dataset.tsv?download=1",
+          "bytes": 40986165,
+          "sha256": "26779c4f834b326e25eac48385917dea8fa8a17deddeebc44d6f0ca90fad393b"
+        }
+      }
+    },
+    "manakov2022_1.0.1": {
+      "label": "miRBench 1.0.1",
+      "kind": "zenodo",
+      "record": "14501607",
+      "doi": "10.5281/zenodo.14501607",
+      "files": {
+        "train": {
+          "name": "AGO2_eCLIP_Manakov2022_train.tsv.gz",
+          "path": "manakov2022_1.0.1/AGO2_eCLIP_Manakov2022_train.tsv.gz",
+          "url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_train.tsv.gz?download=1",
+          "bytes": 78715205,
+          "sha256": "048ea281760808380e8c727ad1cccc6c85f5f10fd0f0ed1b0aa5aa67d5c1ff3b"
+        },
+        "test": {
+          "name": "AGO2_eCLIP_Manakov2022_test.tsv.gz",
+          "path": "manakov2022_1.0.1/AGO2_eCLIP_Manakov2022_test.tsv.gz",
+          "url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_test.tsv.gz?download=1",
+          "bytes": 10009983,
+          "sha256": "1c6d898d7c3682841ab302956e3e8076513bf191b4b21881b1f051519af1c107"
+        },
+        "test_leftout": {
+          "name": "AGO2_eCLIP_Manakov2022_leftout.tsv.gz",
+          "path": "manakov2022_1.0.1/AGO2_eCLIP_Manakov2022_leftout.tsv.gz",
+          "url": "https://zenodo.org/records/14501607/files/AGO2_eCLIP_Manakov2022_leftout.tsv.gz?download=1",
+          "bytes": 667072,
+          "sha256": "b6d9d1275a24b35f68249bfedfc281bd0926b30061af36c9ffa5032f5e26daa6"
+        }
+      }
+    }
+  }
+}
